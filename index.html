@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hey Sonos Advent Calendar</title>
+<title>Sonos 24advent</title>
 <meta name="description" content="24 days of festive voice commands to try with Sonos Voice Control.">
 <style>
 :root{
@@ -86,8 +86,8 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
 <main>
   <header>
     <div class="garland">🎄 ⭐ 🎁 ⭐ 🎄</div>
-    <h1>Hey Sonos Advent</h1>
-    <p>24 days of festive voice commands. Open a door, say it out loud, and discover something your speakers can do that you didn't know about.</p>
+    <h1>Sonos 24advent ;)</h1>
+    <p>24 days of festive voice commands. Open a door, try it out, and maybe discover something your speakers can do that you didn't know (or make a report if it didn't act as intended 🙈)</p>
     <div class="bar">
       <span class="pill" id="count"></span>
       <span class="pill" id="likes"></span>
@@ -121,7 +121,7 @@ const DAYS = [
  {c:"⏰ Timers", e:"🔔", t:"Named timers, plural", say:"Hey Sonos, set a 10 minute jingle timer and a 5 minute bells timer.", tip:"Run several timers at once and give them names. When you're done: \"Hey Sonos, cancel all my timers.\"", alts:["Hey Sonos, cancel the jingle timer and add 10 minutes to the bells one"]},
  {c:"🙈 Errors", e:"🦃", t:"Graceful errors", say:"Hey Sonos, can you remind me to take the turkey out of the oven in 30 minutes?", tip:"Not everything is supported yet. See how politely it handles a request it can't fulfil, then try a plain timer instead.", alts:["Hey Sonos, set a timer for 30 minutes"]},
  {c:"❓ Info", e:"❄️", t:"Ask about your system", say:"Hey Sonos, what's playing?", tip:"Ask about your system, from the classic \"what's playing\" to \"where is it playing from\" to \"are some of my speakers grouped?\"", alts:["Hey Sonos, where is it playing from?","Hey Sonos, are some of my speakers grouped?"]},
- {c:"🎶 Music", e:"🕯️", t:"Ask for a mood", say:"Hey Sonos, play something cozy for the holidays.", tip:"You don't need an artist or a title. Moods and activities work too.", alts:["Hey Sonos, play dinner party Christmas music"]},
+ {c:"🏠 Grouping", e:"🚂", t:"Move the music around", say:"Hey Sonos, move the music to the Bedroom.", tip:"Follows you from room to room without losing your place in the song.", alts:["Hey Sonos, move the music to the Living Room"]},
  {c:"💡 Smart home", e:"🔴", t:"Conversation meets lights", say:"Hey Sonos, what's the color of Rudolph's nose? Then: Hey Sonos, make the lights the same color.", tip:"It remembers what you just talked about, so you can follow up without repeating yourself. Needs Philips Hue lights linked to your Sonos system.", alts:[]},
  {c:"🔗 Chained", e:"⛄", t:"Two questions, one breath", say:"Hey Sonos, is it going to snow this week, and what's the best way to make a snowman?", tip:"Chain several requests into a single command instead of waiting between them.", alts:[]},
  {c:"⏭️ Control", e:"🎼", t:"Holiday classics & classic commands", say:"Hey Sonos, play Christmas music.", tip:"Then have a go at the classic playback commands: next, previous, restart, repeat and shuffle.", alts:["Hey Sonos, next","Hey Sonos, previous","Hey Sonos, restart","Hey Sonos, repeat","Hey Sonos, shuffle"]},
