@@ -90,7 +90,6 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
     <p>24 days of festive voice commands. Open a door, try it out, and discover something your speakers can do (or make a report if it didn't act as intended 🙈).</p>
   </header>
   <div class="grid" id="grid"></div>
-  <footer>Made with 🎶 and a little too much eggnog. Unofficial fan project, not affiliated with Sonos.</footer>
 </main>
 
 <dialog id="dlg">
@@ -106,7 +105,7 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
 /* ---------- CONTENT ---------- */
 const DAYS = [
  {c:"🎓 Learn", e:"🧑‍🎄", t:"Learn, then listen", say:"Hey Sonos, what is the most popular song in December usually? Then: Hey Sonos, play it!", tip:"Ask a music question, then follow up with \"play it\" and it knows which song you mean.", alts:[]},
- {c:"💝 Like", e:"💝", t:"Like it across services", say:"Hey Sonos, play Jingle Bell Pop on Sonos Radio. Then: Hey Sonos, like this song.", tip:"Liking works across music services, but implicitly: the song is saved to your connected service even though the station comes from Sonos Radio. Go check your other music app to see it land. (Saying \"like this song on Spotify\" isn't supported yet.)", alts:["Hey Sonos, I don't like this song"]},
+ {c:"💝 Like", e:"💝", t:"Like it across services", say:"Hey Sonos, play Jingle Bell Pop on Sonos Radio. Then: Hey Sonos, like this song.", tip:"Liking works across music services, but implicitly: the song is saved to your connected service even though the music comes from Sonos Radio. Go check your other music app to see it land. (Saying \"like this song on Spotify\" isn't supported yet.)", alts:["Hey Sonos, I don't like this song"]},
  {c:"📋 Queue", e:"🎁", t:"Play it next", say:"Hey Sonos, play Last Christmas and Santa Baby next.", tip:"Doesn't interrupt the current song, just slides both next in line.", alts:["Hey Sonos, add this song to the queue"]},
  {c:"📺 TV", e:"🛷", t:"From music back to the movie", say:"Hey Sonos, switch to TV audio.", tip:"Say it while music is playing on your soundbar and it jumps straight back to the TV. Soundbars only.", alts:[]},
  {c:"🎶 Music", e:"🦌", t:"Create queues on the spot", say:"Hey Sonos, play Christmas songs by Mariah Carey and Ariana Grande.", tip:"Ask for several artists in one go and it builds the queue for you. They even have a song together!", alts:[]},
@@ -117,10 +116,10 @@ const DAYS = [
  {c:"🏠 Grouping", e:"🚂", t:"Move the music around", say:"Hey Sonos, move the music to the Bedroom.", tip:"Follows you from room to room without losing your place in the song.", alts:["Hey Sonos, move the music to the Living Room"]},
  {c:"💡 Smart home", e:"🔴", t:"Conversation meets lights", say:"Hey Sonos, what's the color of Rudolph's nose? Then: Hey Sonos, make the lights the same color.", tip:"It remembers what you just talked about, so you can follow up without repeating yourself. Needs Philips Hue lights linked to your Sonos system.", alts:[]},
  {c:"🔗 Chained", e:"⛄", t:"Two questions, one breath", say:"Hey Sonos, is it going to snow this week, and what's the best way to make a snowman?", tip:"Chain several requests into a single command instead of waiting between them.", alts:[]},
- {c:"⏭️ Control", e:"🎼", t:"Holiday classics & classic commands", say:"Hey Sonos, play Christmas music.", tip:"Then have a go at the classic playback commands: next, previous, restart, repeat and shuffle.", alts:["Hey Sonos, next","Hey Sonos, previous","Hey Sonos, restart","Hey Sonos, repeat","Hey Sonos, shuffle"]},
+ {c:"⏭️ Control", e:"🎼", t:"Holiday classics & classic commands", say:"Hey Sonos, play Christmas music. Then: Hey Sonos, next.", tip:"Then have a go at the other classic playback commands: previous, restart, repeat and shuffle.", alts:["Hey Sonos, previous","Hey Sonos, restart","Hey Sonos, repeat","Hey Sonos, shuffle"]},
  {c:"🎶 Music", e:"🍪", t:"Pick the service", say:"Hey Sonos, play Frank Sinatra Christmas on Apple Music.", tip:"Add the service name to override your default. Heads up: you might get a nice error message if you don't have the service set up.", alts:["…on Spotify","…on Amazon Music"]},
- {c:"⭐ Favorites", e:"⭐", t:"Your liked songs", say:"Hey Sonos, play my favorite songs.", tip:"Plays the songs you've liked. Pairs nicely with day 2.", alts:["Hey Sonos, add this to My Sonos"]},
- {c:"🎬 TV", e:"🎄📺", t:"Control the TV sound", say:"Hey Sonos, turn on speech enhancement.", tip:"Holiday movie marathon? Make those whispered lines clear. Watching after bedtime? Try \"Hey Sonos, turn on night sound\" to soften loud explosions.", alts:["Hey Sonos, turn on night sound"]},
+ {c:"⭐ Favorites", e:"⭐", t:"Your liked songs", say:"Hey Sonos, play my favorite songs.", tip:"Plays the songs you've liked. Pairs nicely with day 2.", alts:["Hey Sonos, play my liked songs"]},
+ {c:"🎬 TV", e:"🎄📺", t:"Control the TV sound", say:"Hey Sonos, turn on speech enhancement.", tip:"Holiday movie marathon? Make those whispered lines clear. Watching after bedtime? Try \"Hey Sonos, turn on night sound\" to soften loud explosions. Soundbars only.", alts:["Hey Sonos, turn on night sound"]},
  {c:"⏰ Timers", e:"🍖", t:"Roast needs more time", say:"Hey Sonos, add 10 more minutes to the timer.", tip:"Timer ringing but the Christmas roast needs a bit longer? Say this and the ringing stops and the timer updates.", alts:[]},
  {c:"⏰ Timers", e:"🧝", t:"Music with an end time", say:"Hey Sonos, play Merry Jazzmas but only for 15 minutes.", tip:"A built-in sleep timer, so the elves know when it's time to pack up.", alts:[]},
  {c:"🔊 Volume", e:"🥁", t:"Blast it or mute it", say:"Hey Sonos, set the volume to the maximum.", tip:"All the typical volume commands are here: blast the volume or mute it.", alts:["Hey Sonos, mute the Kitchen","Hey Sonos, turn it up a little","Hey Sonos, set the volume to 25"]},
@@ -137,8 +136,7 @@ const ORDER=[7,19,3,12,24,1,16,9,21,5,14,22,2,18,10,6,23,13,4,20,8,17,11,15];
 /* ---------- STATE ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let opened=new Set(JSON.parse(store.get("advent-opened")||"[]"));
-const params=new URLSearchParams(location.search);
-let peek = params.has("all");
+const peek = false;
 const now=new Date();
 const todayNum = (now.getMonth()===11) ? now.getDate() : (now.getMonth()>11||now.getFullYear()>2026?99:0);
 const unlocked=n=>peek||n<=todayNum;
