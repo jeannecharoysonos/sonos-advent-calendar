@@ -88,10 +88,6 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
     <div class="garland">🎄 ⭐ 🎁 ⭐ 🎄</div>
     <h1>Sonos 27advent ;)</h1>
     <p>24 days of festive voice commands. Open a door, try it out, and maybe discover something your speakers can do that you didn't know (or make a report if it didn't act as intended 🙈)</p>
-    <div class="bar">
-      <span class="pill" id="count"></span>
-      <span class="pill" id="likes"></span>
-    </div>
   </header>
   <div class="grid" id="grid"></div>
   <footer>Made with 🎶 and a little too much eggnog. Unofficial fan project, not affiliated with Sonos.</footer>
@@ -103,7 +99,6 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
     <div class="bubble" id="m-say"></div>
     <p id="m-tip"></p>
     <ul class="alts" id="m-alts"></ul>
-    <div class="row"><button class="like" id="m-like" type="button"></button></div>
   </div>
 </dialog>
 
@@ -142,7 +137,6 @@ const ORDER=[7,19,3,12,24,1,16,9,21,5,14,22,2,18,10,6,23,13,4,20,8,17,11,15];
 /* ---------- STATE ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let opened=new Set(JSON.parse(store.get("advent-opened")||"[]"));
-let liked=new Set(JSON.parse(store.get("advent-liked")||"[]"));
 const params=new URLSearchParams(location.search);
 let peek = params.has("all");
 const now=new Date();
@@ -161,8 +155,6 @@ function render(){
     b.onclick=()=>openDoor(n,b);
     grid.appendChild(b);
   });
-  document.getElementById("count").textContent="🎁 "+opened.size+" / 24 opened";
-  document.getElementById("likes").textContent="💝 "+liked.size+" liked";
 }
 function openDoor(n,el){
   if(!unlocked(n)) return;
@@ -170,7 +162,6 @@ function openDoor(n,el){
   const first=!opened.has(n);
   opened.add(n); store.set("advent-opened",JSON.stringify([...opened]));
   el.querySelector(".panel").classList.add("open");
-  document.getElementById("count").textContent="🎁 "+opened.size+" / 24 opened";
   setTimeout(()=>show(d),first?500:0);
 }
 function show(d){
@@ -179,12 +170,9 @@ function show(d){
   d.say.split(" Then: ").forEach((t,i)=>{if(i){const th=document.createElement("span");th.className="then";th.textContent="then";say.appendChild(th)}
     const q=document.createElement("span");q.className="q";q.textContent="“"+t+"”";say.appendChild(q)}); m("m-tip").textContent=d.tip;
   m("m-alts").innerHTML=d.alts.length?("<li>"+d.alts.join("</li><li>")+"</li>"):"";
-  setLike(d.n);
   dlg.showModal();
 }
 const m=id=>document.getElementById(id);
-function setLike(n){const b=m("m-like");const on=liked.has(n);b.textContent=on?"💝 Liked":"🤍 Like this tip";b.classList.toggle("on",on);
-  b.onclick=()=>{liked.has(n)?liked.delete(n):liked.add(n);store.set("advent-liked",JSON.stringify([...liked]));setLike(n);m("likes").textContent="💝 "+liked.size+" liked"}}
 m("m-x").onclick=()=>dlg.close();
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 render();
