@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hey Sonos Advent Calendar</title>
+<meta name="description" content="24 days of festive voice commands to try with Sonos Voice Control.">
+<style>
+:root{
+  --bg1:#0f2a24; --bg2:#173d33; --red:#c8323c; --red2:#a82430; --gold:#f4c95d; --cream:#fff6e5;
+  --ink:#2b1d1a; --card:#fffaf0; --green:#2f7a5b;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family: "Trebuchet MS","Avenir Next",system-ui,sans-serif; color:var(--cream);
+  background: radial-gradient(1200px 600px at 50% -10%, #25614f 0%, transparent 60%), linear-gradient(180deg,var(--bg2),var(--bg1));
+  min-height:100vh; overflow-x:hidden;
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 16px 60px}
+header{text-align:center;margin-bottom:22px}
+.garland{font-size:28px;letter-spacing:6px;margin-bottom:4px;filter:drop-shadow(0 2px 2px #0006)}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,6vw,52px);margin:0;color:var(--gold);text-shadow:0 3px 0 #7a1d24,0 6px 14px #0008}
+header p{margin:8px auto 0;max-width:520px;opacity:.9}
+.bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 0;align-items:center;font-size:14px}
+.pill{background:#ffffff1a;border:1px solid #ffffff33;padding:6px 12px;border-radius:99px}
+button.pill{color:var(--cream);cursor:pointer;font:inherit}
+button.pill:hover{background:#ffffff33}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+.door{perspective:700px;aspect-ratio:1/1;position:relative;border:0;background:none;padding:0;cursor:pointer}
+.inside{position:absolute;inset:0;border-radius:14px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:inset 0 4px 10px #0004;padding:6px;text-align:center}
+.inside .em{font-size:clamp(26px,6vw,42px)}
+.inside .tag{font-size:11px;font-weight:bold;color:var(--red2);text-transform:uppercase;letter-spacing:.5px}
+.panel{position:absolute;inset:0;border-radius:14px;transform-origin:left center;transition:transform .8s cubic-bezier(.3,.7,.3,1);
+  background:
+   radial-gradient(circle at 78% 52%, var(--gold) 0 5px, transparent 6px),
+   repeating-linear-gradient(45deg,#ffffff10 0 8px,transparent 8px 16px),
+   linear-gradient(160deg,var(--red),var(--red2));
+  box-shadow:0 6px 14px #0006, inset 0 0 0 3px #ffffff30;
+  display:flex;align-items:flex-start;justify-content:flex-start;color:var(--cream);
+  font-family:Georgia,serif;font-weight:bold;font-size:clamp(24px,5vw,40px);padding:10px 14px;backface-visibility:hidden}
+.door:nth-child(3n+2) .panel{background:
+   radial-gradient(circle at 78% 52%, var(--gold) 0 5px, transparent 6px),
+   repeating-linear-gradient(-45deg,#ffffff12 0 8px,transparent 8px 16px),
+   linear-gradient(160deg,var(--green),#1f5a42)}
+.door:nth-child(5n+3) .panel{background:
+   radial-gradient(circle at 78% 52%, var(--red) 0 5px, transparent 6px),
+   repeating-linear-gradient(45deg,#ffffff18 0 8px,transparent 8px 16px),
+   linear-gradient(160deg,#e0b44c,#b98a26);color:#5a1a20}
+.door:hover .panel:not(.open){transform:rotateY(-18deg)}
+.panel.open{transform:rotateY(-110deg)}
+.door.locked{cursor:not-allowed}
+.door.locked .panel::after{content:"🔒";position:absolute;right:10px;bottom:8px;font-size:18px}
+.door.locked:hover .panel{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.door.today .panel{animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 3px var(--gold),0 0 22px 6px #f4c95d99}}
+/* modal */
+dialog{border:0;border-radius:20px;padding:0;max-width:min(520px,92vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #000a}
+dialog::backdrop{background:#04120ecc;backdrop-filter:blur(3px)}
+.m-head{background:linear-gradient(160deg,var(--red),var(--red2));color:var(--cream);padding:16px 20px;display:flex;align-items:center;gap:12px}
+.m-head .num{font-family:Georgia,serif;font-size:34px;color:var(--gold)}
+.m-head h2{margin:0;font-size:18px}
+.m-head .x{margin-left:auto;background:#ffffff25;color:#fff;border:0;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer}
+.m-body{padding:20px}
+.bubble{background:#fff;border:2px solid var(--red);border-radius:18px;padding:16px 18px;font-size:19px;font-style:italic;position:relative;line-height:1.35}
+.bubble::after{content:"";position:absolute;left:30px;bottom:-12px;width:20px;height:20px;background:#fff;border-right:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(45deg)}
+.m-body p{margin:22px 0 10px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chip{font-size:12px;font-weight:bold;padding:4px 10px;border-radius:99px;background:#e9f3ee;color:var(--green)}
+.chip.warn{background:#fff0cf;color:#8a5a00}
+.chip.ok{background:#dff5e3;color:#1c6b32}
+.copy{margin-left:auto;background:var(--green);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer}
+.alts{margin:12px 0 0;padding-left:18px;font-size:14px;color:#5a4a44}
+footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<main>
+  <header>
+    <div class="garland">🎄 ⭐ 🎁 ⭐ 🎄</div>
+    <h1>Hey Sonos Advent</h1>
+    <p>24 days of festive voice commands. Open a door, say it out loud, and discover something your speakers can do that you didn't know about.</p>
+    <div class="bar">
+      <span class="pill" id="count"></span>
+      <button class="pill" id="peek" type="button">👀 Peek ahead: off</button>
+      <button class="pill" id="reset" type="button">↺ Reset</button>
+    </div>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer>Made with 🎶 and a little too much eggnog. Unofficial fan project, not affiliated with Sonos.</footer>
+</main>
+
+<dialog id="dlg">
+  <div class="m-head"><span class="num" id="m-num"></span><h2 id="m-title"></h2><button class="x" id="m-x" aria-label="Close">×</button></div>
+  <div class="m-body">
+    <div class="bubble" id="m-say"></div>
+    <p id="m-tip"></p>
+    <ul class="alts" id="m-alts"></ul>
+    <div class="row"><span class="chip" id="m-cat"></span><span class="chip" id="m-status"></span><button class="copy" id="m-copy" type="button">Copy phrase</button></div>
+  </div>
+</dialog>
+
+<script>
+/* ---------- CONTENT ----------
+   tested: false until you have personally confirmed the phrase works on a real system.
+   Flip to true (and optionally add note) once verified. */
+const DAYS = [
+ {c:"🎶 Music", e:"🎅", t:"Kick things off", say:"Hey Sonos, play Christmas music in the Kitchen.", tip:"The simplest start: a room name plus a vibe. No song title needed.", alts:["Play holiday classics in the Living Room"]},
+ {c:"👍 Like", e:"💖", t:"Like it, wherever it's from", say:"Hey Sonos, I like this song.", tip:"Works on whichever music service is currently playing, so you don't need to open that service's app to save a favourite.", alts:["Hey Sonos, thumbs up","Hey Sonos, I don't like this song"]},
+ {c:"📋 Queue", e:"🎁", t:"Play it next", say:"Hey Sonos, play Last Christmas next.", tip:"Doesn't interrupt the current song, just slides the next one in line.", alts:["Hey Sonos, add this song to the queue"]},
+ {c:"📺 TV", e:"📺", t:"From movie night to music", say:"Hey Sonos, play some Christmas jazz.", tip:"Say it while your soundbar is playing TV audio: the soundbar will switch over to music. Going back the other way, ask it to switch to TV audio.", alts:["Hey Sonos, switch to TV audio"]},
+ {c:"🏠 Grouping", e:"🦌", t:"The tricky group", say:"Hey Sonos, play Mariah Carey in the Kitchen, Dining Room and Patio.", tip:"Name several rooms in one breath and they all play together. No need to group them first.", alts:["Hey Sonos, group the Kitchen with the Living Room"]},
+ {c:"🏠 Grouping", e:"🚚", t:"Move the music", say:"Hey Sonos, move the music to the Bedroom.", tip:"Follows you upstairs without losing your place in the song.", alts:["Hey Sonos, play this everywhere"]},
+ {c:"⏰ Timers", e:"🌙", t:"Fall asleep to carols", say:"Hey Sonos, play Silent Night and set a sleep timer for 20 minutes.", tip:"Sleep timers are perfect for wrapped-up kids and tired grown-ups.", alts:["Hey Sonos, set a sleep timer for 30 minutes"]},
+ {c:"⏰ Timers", e:"🛎️", t:"Wake up to jingles", say:"Hey Sonos, set an alarm for 7 am in the Bedroom.", tip:"Voice alarms are quick to set. Choose festive wake-up music in the Sonos app.", alts:["Hey Sonos, cancel my alarm"]},
+ {c:"❓ Info", e:"🔍", t:"Name that tune", say:"Hey Sonos, what song is this?", tip:"Great when a mystery carol turns up in a radio station or playlist.", alts:["Hey Sonos, who sings this?"]},
+ {c:"🎶 Music", e:"🕯️", t:"Ask for a mood", say:"Hey Sonos, play something cozy for the holidays.", tip:"You don't need an artist or a title. Moods and activities work too.", alts:["Hey Sonos, play dinner party Christmas music"]},
+ {c:"🔊 Sound", e:"🔉", t:"Precise volume", say:"Hey Sonos, set the Dining Room volume to 25.", tip:"Say a number, or go relative: a bit louder, or quieter.", alts:["Hey Sonos, turn it up a little"]},
+ {c:"⏭️ Control", e:"⏪", t:"Back to the start", say:"Hey Sonos, play this song again.", tip:"Because once is never enough.", alts:["Hey Sonos, skip","Hey Sonos, go back"]},
+ {c:"📻 Radio", e:"📻", t:"Holiday radio", say:"Hey Sonos, play Holiday Hits on Sonos Radio.", tip:"Free, ad-supported stations are great for background music.", alts:["Hey Sonos, play a Christmas radio station"]},
+ {c:"🎶 Music", e:"🍎", t:"Pick the service", say:"Hey Sonos, play Frank Sinatra Christmas on Apple Music.", tip:"Add the service name to override your default.", alts:["…on Spotify","…on Amazon Music"]},
+ {c:"⭐ Favorites", e:"⭐", t:"My Sonos", say:"Hey Sonos, play my favorites.", tip:"Save your Christmas playlist to Sonos Favorites in the app and it's one phrase away.", alts:["Hey Sonos, add this to My Sonos"]},
+ {c:"🎬 TV", e:"🗣️", t:"Hear the dialogue", say:"Hey Sonos, turn on speech enhancement.", tip:"Holiday movie marathon? Make those whispered lines clear.", alts:["Hey Sonos, turn off speech enhancement"]},
+ {c:"🌙 TV", e:"🛌", t:"Night mode", say:"Hey Sonos, turn on night sound.", tip:"Softens loud explosions and bumps up quiet dialogue after bedtime.", alts:["Hey Sonos, turn off night sound"]},
+ {c:"🔀 Control", e:"🔁", t:"Shuffle and repeat", say:"Hey Sonos, shuffle my Christmas playlist.", tip:"Pair with repeat if the party shouldn't end.", alts:["Hey Sonos, turn on repeat"]},
+ {c:"🎶 Music", e:"🕰️", t:"Pick a decade", say:"Hey Sonos, play Christmas songs from the 60s.", tip:"A fun way to hear classic recordings.", alts:["…from the 80s"]},
+ {c:"🏠 Grouping", e:"🚪", t:"Leave the group", say:"Hey Sonos, stop playing in the Kitchen.", tip:"Take one room out without stopping the rest.", alts:["Hey Sonos, ungroup the Kitchen"]},
+ {c:"⏸️ Control", e:"🤫", t:"Quiet, please", say:"Hey Sonos, pause the music everywhere.", tip:"Guests at the door? One phrase and the whole house goes quiet.", alts:["Hey Sonos, resume"]},
+ {c:"🎙️ Stories", e:"📖", t:"Story time", say:"Hey Sonos, play a Christmas story.", tip:"Not just music: spoken word works too.", alts:["Hey Sonos, play A Christmas Carol"]},
+ {c:"🔊 Sound", e:"🎚️", t:"Bass and treble", say:"Hey Sonos, turn up the bass.", tip:"Tune the sound without opening the app.", alts:["Hey Sonos, turn down the treble"]},
+ {c:"🎉 Finale", e:"🎄", t:"Christmas Eve party", say:"Hey Sonos, play All I Want for Christmas Is You everywhere.", tip:"Every speaker in the house, one song, one big finale. Merry Christmas! 🎅", alts:[]}
+].map((d,i)=>({...d, n:i+1, tested:false}));
+
+/* Fixed shuffled layout so doors aren't in boring order */
+const ORDER=[7,19,3,12,24,1,16,9,21,5,14,22,2,18,10,6,23,13,4,20,8,17,11,15];
+
+/* ---------- STATE ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+let opened=new Set(JSON.parse(store.get("advent-opened")||"[]"));
+const params=new URLSearchParams(location.search);
+let peek = params.has("all");
+const now=new Date();
+const todayNum = (now.getMonth()===11) ? now.getDate() : (now.getMonth()>11||now.getFullYear()>2026?99:0);
+const unlocked=n=>peek||n<=todayNum;
+
+const grid=document.getElementById("grid"), dlg=document.getElementById("dlg");
+function render(){
+  grid.innerHTML="";
+  ORDER.forEach(n=>{
+    const d=DAYS[n-1];
+    const b=document.createElement("button");
+    b.className="door"+(unlocked(n)?"":" locked")+(n===todayNum?" today":"");
+    b.setAttribute("aria-label","Door "+n+(unlocked(n)?"":" (locked)"));
+    b.innerHTML='<div class="inside"><span class="em">'+d.e+'</span><span class="tag">'+d.c.replace(/^\S+\s/,"")+'</span></div><div class="panel'+(opened.has(n)?" open":"")+'">'+n+'</div>';
+    b.onclick=()=>openDoor(n,b);
+    grid.appendChild(b);
+  });
+  document.getElementById("count").textContent="🎁 "+opened.size+" / 24 opened";
+  document.getElementById("peek").textContent="👀 Peek ahead: "+(peek?"on":"off");
+}
+function openDoor(n,el){
+  if(!unlocked(n)) return;
+  const d=DAYS[n-1];
+  const first=!opened.has(n);
+  opened.add(n); store.set("advent-opened",JSON.stringify([...opened]));
+  el.querySelector(".panel").classList.add("open");
+  document.getElementById("count").textContent="🎁 "+opened.size+" / 24 opened";
+  setTimeout(()=>show(d),first?500:0);
+}
+function show(d){
+  m("m-num").textContent=d.n; m("m-title").textContent=d.t;
+  m("m-say").textContent="“"+d.say+"”"; m("m-tip").textContent=d.tip;
+  m("m-alts").innerHTML=d.alts.length?("<li>"+d.alts.join("</li><li>")+"</li>"):"";
+  m("m-cat").textContent=d.c;
+  const s=m("m-status"); s.textContent=d.tested?"✔ tested":"⚠ not yet tested"; s.className="chip "+(d.tested?"ok":"warn");
+  m("m-copy").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(d.say.replace(/^Hey Sonos, /,"Hey Sonos, ")); m("m-copy").textContent="Copied!"; setTimeout(()=>m("m-copy").textContent="Copy phrase",1200)};
+  dlg.showModal();
+}
+const m=id=>document.getElementById(id);
+m("m-x").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+m("peek").onclick=()=>{peek=!peek;render()};
+m("reset").onclick=()=>{opened.clear();store.del("advent-opened");render()};
+render();
+
+/* ---------- SNOW ---------- */
+(function(){
+  const c=document.getElementById("snow"),x=c.getContext("2d");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let w,h,f=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+  size(); addEventListener("resize",size);
+  for(let i=0;i<70;i++) f.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.6+.8,s:Math.random()*.8+.3,d:Math.random()*6});
+  (function tick(){
+    x.clearRect(0,0,w,h); x.fillStyle="#fffc";
+    f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4; if(p.y>h){p.y=-5;p.x=Math.random()*w}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
