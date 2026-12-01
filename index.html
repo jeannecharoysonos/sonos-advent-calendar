@@ -136,7 +136,7 @@ const ORDER=[7,19,3,12,24,1,16,9,21,5,14,22,2,18,10,6,23,13,4,20,8,17,11,15];
 /* ---------- STATE ---------- */
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let opened=new Set(JSON.parse(store.get("advent-opened")||"[]"));
-const peek = new URLSearchParams(location.search).has("all");
+const peek = false;
 const now=new Date();
 const todayNum = (now.getMonth()===11) ? now.getDate() : (now.getMonth()>11||now.getFullYear()>2026?99:0);
 const unlocked=n=>peek||n<=todayNum;
