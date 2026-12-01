@@ -103,7 +103,7 @@ footer{text-align:center;margin-top:36px;font-size:13px;opacity:.7}
     <div class="bubble" id="m-say"></div>
     <p id="m-tip"></p>
     <ul class="alts" id="m-alts"></ul>
-    <div class="row"><span class="chip" id="m-cat"></span><button class="like" id="m-like" type="button"></button></div>
+    <div class="row"><button class="like" id="m-like" type="button"></button></div>
   </div>
 </dialog>
 
@@ -178,7 +178,6 @@ function show(d){
   m("m-num").textContent=d.n; m("m-title").textContent=d.t;
   m("m-say").textContent="“"+d.say+"”"; m("m-tip").textContent=d.tip;
   m("m-alts").innerHTML=d.alts.length?("<li>"+d.alts.join("</li><li>")+"</li>"):"";
-  m("m-cat").textContent=d.c;
   setLike(d.n);
   dlg.showModal();
 }
